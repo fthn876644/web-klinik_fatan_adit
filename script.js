@@ -1,19 +1,27 @@
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-  e.preventDefault();
+document.addEventListener('DOMContentLoaded', () => {
+    // Menu Mobile Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
 
-  const name = document.getElementById('name').value;
-  const alertBox = document.getElementById('formAlert');
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+    }
 
-  if (name.trim() !== '') {
-    alertBox.textContent = `Terima kasih ${name}, pesan Anda telah dikirim ke PT fathan Adit Nusantara!`;
-    alertBox.classList.remove('hidden');
-    
-    // Reset form
-    this.reset();
+    // Penanganan Formulir Janji Temu
+    const bookingForm = document.getElementById('bookingForm');
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nama = document.getElementById('nama').value;
+            const layanan = document.getElementById('layananSelect').value;
+            const tanggal = document.getElementById('tanggal').value;
 
-    // Sembunyikan alert setelah 4 detik
-    setTimeout(() => {
-      alertBox.classList.add('hidden');
-    }, 4000);
-  }
+            alert(`Terima kasih ${nama}, permohonan janji temu untuk ${layanan} pada tanggal ${tanggal} berhasil dikirim. Kami akan menghubungi Anda segera.`);
+            
+            bookingForm.reset();
+        });
+    }
 });
